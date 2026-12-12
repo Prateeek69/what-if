@@ -1,0 +1,540 @@
+.card {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015)),
+        var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-6);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    position: relative;
+    animation: fadeInCard 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at top right, color-mix(in srgb, var(--accent-color) 18%, transparent), transparent 34%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+    opacity: 0.9;
+    transition: opacity var(--transition-base);
+    pointer-events: none;
+}
+
+@keyframes fadeInCard {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.card:hover {
+    border-color: color-mix(in srgb, var(--accent-color) 42%, rgba(255,255,255,0.18));
+    transform: translateY(-8px) scale(1.015);
+    box-shadow: 0 24px 50px rgba(2, 8, 20, 0.28), 0 0 26px color-mix(in srgb, var(--accent-color) 20%, transparent);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card.selected {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--accent-color) 35%, transparent), 0 20px 45px rgba(2, 8, 20, 0.34);
+    background: linear-gradient(to bottom right, rgba(255,255,255,0.06), rgba(255,255,255,0.01)), var(--color-bg-card);
+}
+
+.header {
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.titleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-2);
+}
+
+.title {
+    font-size: 1.32rem;
+    color: var(--accent-color);
+    letter-spacing: -0.02em;
+}
+
+.probability {
+    background: color-mix(in srgb, var(--accent-color) 88%, white 12%);
+    color: white;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--accent-color) 24%, transparent);
+}
+
+.summary {
+    font-size: 0.95rem;
+    line-height: 1.62;
+}
+
+/* Metrics */
+.metrics {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+}
+
+.metric {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.metricHeader {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.metricName {
+    font-size: 0.8125rem;
+    color: var(--color-text-primary);
+    text-transform: capitalize;
+}
+
+.metricTrend {
+    font-size: 0.75rem;
+}
+
+.trendUp {
+    color: var(--color-positive);
+}
+
+.trendDown {
+    color: var(--color-negative);
+}
+
+.trendStable {
+    color: var(--color-text-muted);
+}
+
+.metricBar {
+    grid-column: 1 / 2;
+    height: 8px;
+    background: rgba(148, 163, 184, 0.16);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.metricFill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--accent-color) 30%, transparent);
+}
+
+.metricScore {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    min-width: 24px;
+    text-align: right;
+}
+
+/* Events */
+.events {
+    margin-bottom: var(--space-5);
+}
+
+.events h4,
+.tradeoffs h4,
+.effects h4 {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-3);
+}
+
+.eventsList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    position: relative;
+    padding-left: var(--space-6);
+}
+
+.eventsList::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent-color) 35%, transparent), rgba(148,163,184,0.12));
+}
+
+.event {
+    display: flex;
+    gap: var(--space-3);
+    position: relative;
+}
+
+.eventMarker {
+    position: absolute;
+    left: calc(-1 * var(--space-6) + 1px);
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--color-bg-card);
+    z-index: 1;
+}
+
+.eventMarker.positive {
+    background: var(--color-positive);
+}
+
+.eventMarker.negative {
+    background: var(--color-negative);
+}
+
+.eventMarker.neutral {
+    background: var(--color-neutral);
+}
+
+.eventPeriod {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-accent-primary);
+}
+
+.eventDescription {
+    font-size: 0.89rem;
+    line-height: 1.5;
+    color: var(--color-text-primary);
+}
+
+/* Trade-offs & Effects by prateek*/
+.tradeoffs,
+.effects {
+    margin-bottom: var(--space-4);
+}
+
+.tradeoffs ul,
+.effects ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.tradeoffs li,
+.effects li {
+    font-size: 0.875rem;
+    padding-left: var(--space-4);
+    position: relative;
+    color: var(--color-text-secondary);
+}
+
+.tradeoffs li::before {
+    content: '⚖️';
+    position: absolute;
+    left: 0;
+    font-size: 0.75rem;
+}
+
+.effects li::before {
+    content: '🔗';
+    position: absolute;
+    left: 0;
+    font-size: 0.75rem;
+}
+
+/* Selection Indicator by prateek*/
+.selectIndicator {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-4);
+}
+
+.card.selected .selectIndicator {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+/* Reality Logging & Auto-correction Styles by Antigravity */
+.logRealityBtn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    color: var(--color-text-secondary);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+}
+
+.logRealityBtn:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.3);
+    color: #fff;
+}
+
+.realityForm {
+    margin-top: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.outcomeInput {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    color: #fff;
+    font-family: inherit;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.outcomeInput:focus {
+    border-color: var(--accent-color);
+}
+
+.matchButtons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+}
+
+.matchBtn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    color: var(--color-text-secondary);
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    font-weight: 500;
+}
+
+.matchBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.matchBtn.activeMatched {
+    background: rgba(16, 185, 129, 0.2);
+    border-color: #10b981;
+    color: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.2);
+}
+
+.matchBtn.activeUnmatched {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.2);
+}
+
+.matchBtn.activePartial {
+    background: rgba(245, 158, 11, 0.2);
+    border-color: #f59e0b;
+    color: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.2);
+}
+
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.saveBtn, .cancelBtn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: none;
+}
+
+.saveBtn {
+    background: var(--accent-color);
+    color: #fff;
+}
+
+.saveBtn:hover {
+    filter: brightness(1.1);
+}
+
+.saveBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cancelBtn {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--color-text-secondary);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.cancelBtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.loggedStatus {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 6px;
+    width: fit-content;
+}
+
+.loggedMatched {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.loggedUnmatched {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.loggedPartial {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.editLoggedBtn {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 0.7rem;
+    text-decoration: underline;
+    opacity: 0.7;
+    padding: 0 4px;
+}
+
+.editLoggedBtn:hover {
+    opacity: 1;
+}
+
+/* Rewriting Overlay Animation by Antigravity */
+.rewritingOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 20, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: var(--radius-2xl);
+    animation: overlayFadeIn 0.3s ease;
+}
+
+@keyframes overlayFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.rewritingTitle {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #a5b4fc;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: textPulse 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes textPulse {
+    from {
+        opacity: 0.8;
+        text-shadow: 0 0 4px rgba(165, 180, 252, 0.2);
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 12px rgba(165, 180, 252, 0.6);
+    }
+}
+
+.rewritingText {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 80%;
+    line-height: 1.4;
+}
+
+.rewritingSpinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid rgba(99, 102, 241, 0.1);
+    border-top: 3px solid #6366f1;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
